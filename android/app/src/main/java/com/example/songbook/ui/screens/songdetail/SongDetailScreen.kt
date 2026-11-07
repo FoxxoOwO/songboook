@@ -76,7 +76,9 @@ import com.example.songbook.domain.splitIntoWordUnits
 import com.example.songbook.ui.components.ChordDetailBottomSheet
 import com.example.songbook.ui.components.ZoomLevelBadge
 import com.example.songbook.ui.components.pinchToZoom
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.isActive
 
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class)
 @Composable
@@ -131,20 +133,34 @@ fun SongDetailScreen(
     LaunchedEffect(isAutoscrolling, autoscrollSpeed, density) {
         if (!isAutoscrolling) return@LaunchedEffect
         val pxPerSec = with(density) { (autoscrollSpeed * 1.6f).dp.toPx() }
-        var lastNanos = 0L
-        scrollState.scroll(MutatePriority.UserInput) {
-            while (isAutoscrolling && scrollState.value < scrollState.maxValue) {
-                withFrameNanos { frameNanos ->
-                    if (lastNanos != 0L) {
-                        val dt = (frameNanos - lastNanos) / 1_000_000_000f
-                        val clampedDt = dt.coerceAtMost(0.1f)
-                        scrollBy(pxPerSec * clampedDt)
+
+        while (isActive && isAutoscrolling && scrollState.value < scrollState.maxValue) {
+            // When user touches or flings, wait until their gesture finishes
+            if (scrollState.isScrollInProgress) {
+                delay(50)
+                continue
+            }
+            try {
+                var lastNanos = 0L
+                scrollState.scroll(MutatePriority.Default) {
+                    while (isAutoscrolling && scrollState.value < scrollState.maxValue) {
+                        withFrameNanos { frameNanos ->
+                            if (lastNanos != 0L) {
+                                val dt = (frameNanos - lastNanos) / 1_000_000_000f
+                                val clampedDt = dt.coerceAtMost(0.1f)
+                                scrollBy(pxPerSec * clampedDt)
+                            }
+                            lastNanos = frameNanos
+                        }
                     }
-                    lastNanos = frameNanos
                 }
+            } catch (e: CancellationException) {
+                if (!isActive) throw e
+                // User interacted with the scroll! Yield briefly so user gesture takes precedence
+                delay(50)
             }
         }
-        if (scrollState.value >= scrollState.maxValue) {
+        if (isAutoscrolling && scrollState.value >= scrollState.maxValue && !scrollState.isScrollInProgress) {
             isAutoscrolling = false
         }
     }
