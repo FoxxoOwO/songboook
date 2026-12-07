@@ -1,143 +1,143 @@
-# 🎸 Zpěvník (Interactive Songbook PWA & Web)
+# 🎸 Songbook (Interactive Songbook PWA & Web)
 
-Moderní, plnohodnotná aplikace pro hudebníky, zpěváky a kapely. Funguje na počítači i na mobilních zařízeních (telefon, tablet) s plnou podporou offline režimu (PWA).
+A modern, full-featured app for musicians, singers and bands. Works on desktop and mobile devices (phone, tablet) with full offline support (PWA).
 
 ---
 
-## ✨ Klíčové funkce
+## ✨ Key features
 
-### 🎶 Texty a akordy
-- **Interaktivní zobrazení akordů**: Akordy jsou přesně zarovnány nad slovy a slabikami.
-- **Prstoklady akordů (Chord Diagrams)**:
-  - Při najetí myší (nebo klepnutí na mobilu) se zobrazí detailní vektorový SVG diagram hmatníku.
-  - Podpora pro **Kytaru** i **Ukulele**.
-  - Možnost přepnutí na **levoruký hmatník** (zrcadlení strun).
-  - Tlačítko pro **zvukové přehrání akordu** (přirozený akustický zvuk přes Web Audio API).
-- **Transpozice v reálném čase**:
-  - Okamžitý posun tóniny o +/- půltóny jedním kliknutím.
-  - Možnost přepnutí mezi křížky (`#`) a béčky (`b`).
-- **Podpora Kapodastru (Capo)**:
-  - Výběr pražce kapodastru (1–9).
-- **Plynulý Autoscroll**:
-  - Automatický posun textu při hraní.
-  - Rychlost je plynule nastavitelná a **automaticky se ukládá pro každou píseň zvlášť**.
-  - Ovládání mezerníkem (Start/Pauza) nebo plovoucím panelem.
-- **Dvou-sloupcový režim (Two-Column View)**:
-  - Na tabletech a PC rozdělí píseň do 2 sloupců, aby se i delší skladba vešla na jednu obrazovku bez nutnosti posunu.
-- **Tisk a export do PDF**:
-  - Tlačítko pro čistý tisk bez navigačních prvků pro přípravu papírového zpěvníku.
+### 🎶 Lyrics and chords
+- **Interactive chord display**: Chords are aligned precisely above words and syllables.
+- **Chord diagrams**:
+  - Hovering (or tapping on mobile) shows a detailed vector SVG fretboard diagram.
+  - Support for both **Guitar** and **Ukulele**.
+  - Option to switch to a **left-handed fretboard** (mirrored strings).
+  - Button for **audio playback of the chord** (natural acoustic sound via the Web Audio API).
+- **Real-time transposition**:
+  - Instant key shift by +/- semitones with a single click.
+  - Option to switch between sharps (`#`) and flats (`b`).
+- **Capo support**:
+  - Select the capo fret (1–9).
+- **Smooth autoscroll**:
+  - Automatic text scrolling while playing.
+  - Speed is continuously adjustable and **saved automatically per song**.
+  - Controlled with the spacebar (Start/Pause) or a floating panel.
+- **Two-column view**:
+  - On tablets and PCs it splits the song into 2 columns, so even a longer track fits on one screen without scrolling.
+- **Print and PDF export**:
+  - A button for clean printing without navigation elements, for preparing a paper songbook.
 
-### 🎙️ Chromatická ladička (Tuner)
-- **Reálné snímání mikrofonem** přes Web Audio API (autokorelační algoritmus).
-- Vizuální ručičkový ukazatel odchylky v centech (-50 až +50) se zeleným indikátorem přesného naladění.
-- Předvolby:
-  - Kytara Standard (EADGBE)
-  - Kytara Drop D (DADGBE)
+### 🎙️ Chromatic tuner
+- **Real microphone input** via the Web Audio API (autocorrelation algorithm).
+- Visual needle indicator of the deviation in cents (-50 to +50) with a green in-tune indicator.
+- Presets:
+  - Guitar Standard (EADGBE)
+  - Guitar Drop D (DADGBE)
   - Ukulele Standard (GCEA)
-  - Chromatický režim
-- **Referenční tóny (Pitch Pipe)**: Kliknutím na strunu si přehrajete přesný tón pro ladění podle sluchu i nápovědu prvního tónu pro zpěv.
+  - Chromatic mode
+- **Pitch pipe**: Click a string to play the exact tuning tone for tuning by ear, plus a reference first note for singing.
 
-### ⏱️ Metronom s Tap Tempem
-- Vizuální světelný indikátor rytmu (zvýrazněná první doba taktu).
-- Zvukový klik (možnost ztlumit pro tichý pódiový režim).
-- Možnost taktu: 4/4, 3/4, 2/4, 6/8.
-- **Tap Tempo**: Vyťukáním rytmu na tlačítko se automaticky spočítá a nastaví BPM.
+### ⏱️ Metronome with tap tempo
+- Visual beat light indicator (the first beat of the bar is highlighted).
+- Audible click (can be muted for a quiet stage mode).
+- Time signatures: 4/4, 3/4, 2/4, 6/8.
+- **Tap Tempo**: Tap the rhythm on the button and the BPM is calculated and set automatically.
 
-### 📋 Playlisty & Koncertní režim (Stage Mode)
-- Tvorba vlastních setlistů / playlistů na vystoupení, k táboráku nebo na zkoušku.
-- Řazení skladeb (nahoru/dolů).
-- **Stage Mode (Pódiový režim)**:
-  - Celoobrazovkový kontrastní černý režim s velkým písmem.
-  - Podpora **Bluetooth pedálu (Page Turner)** a klávesových zkratek:
-    - `PageDown` / `Šipka vpravo` → Další skladba
-    - `PageUp` / `Šipka vlevo` → Předchozí skladba
-    - `Mezerník` → Spuštění / zastavení autoscrollu
-    - `Escape` → Návrat
+### 📋 Playlists & Stage Mode
+- Create your own setlists / playlists for gigs, campfires or rehearsals.
+- Reorder songs (up/down).
+- **Stage Mode**:
+  - Fullscreen high-contrast black mode with large type.
+  - Support for a **Bluetooth page turner pedal** and keyboard shortcuts:
+    - `PageDown` / `Right arrow` → Next song
+    - `PageUp` / `Left arrow` → Previous song
+    - `Space` → Start / stop autoscroll
+    - `Escape` → Return
 
-### 📥 Import z Ultimate Guitar
-- **Přímé vložení URL** z Ultimate Guitar (`https://tabs.ultimate-guitar.com/...`).
-- **Vyhledávání přímo v aplikaci**: Zadejte název skladby, prohlédněte si hodnocení a počet hlasů a jedním klikem importujte.
-- Automatický převod značek a formátování do čistého ChordPro.
+### 📥 Import from Ultimate Guitar
+- **Paste a URL directly** from Ultimate Guitar (`https://tabs.ultimate-guitar.com/...`).
+- **Search inside the app**: Enter a song title, review the rating and vote count, and import with one click.
+- Automatic conversion of tags and formatting into clean ChordPro.
 
-### 🔗 Hudební odkazy
-- U každé písničky přímé odkazy na **YouTube**, **Spotify** a **Deezer**.
-- Možnost automatického vygenerování odkazů podle autora a názvu.
-- Integrovaný mini YouTube přehrávač pro cvičení s originální nahrávkou.
+### 🔗 Music links
+- Direct links to **YouTube**, **Spotify** and **Deezer** for every song.
+- Option to auto-generate links from artist and title.
+- Built-in mini YouTube player for practising with the original recording.
 
-### 🏷️ Vyhledávání a štítky (Tagy)
-- Fulltextové vyhledávání podle názvu, autora, alba i tagů.
-- Filtrování pomocí štítků (např. `#táborák`, `#akustika`, `#rock`, `#české`).
-- Řazení podle názvu, interpreta nebo data přidání.
+### 🏷️ Search and tags
+- Full-text search by title, artist, album and tags.
+- Filtering by tags (e.g. `#campfire`, `#acoustic`, `#rock`, `#czech`).
+- Sorting by title, artist or date added.
 
 ---
 
-## 🚀 Jak aplikaci spustit
+## 🚀 Running the app
 
-### Požadavky
+### Requirements
 - Node.js (v18+)
 - npm
 
-### 1. Instalace závislostí
-V kořenové složce projektu spusťte:
+### 1. Install dependencies
+In the project root, run:
 ```bash
 npm install
 npm install --prefix client
 npm install --prefix server
 ```
 
-### 2. Spuštění vývojového serveru
-Spustí současně backend i frontend:
+### 2. Start the development server
+Starts both backend and frontend at once:
 ```bash
 npm run dev
 ```
 
-- **Frontend**: Otevřete v prohlížeči: [http://localhost:3000](http://localhost:3000)
-- **Backend API**: Běží na [http://localhost:3001](http://localhost:3001)
+- **Frontend**: Open in your browser: [http://localhost:3000](http://localhost:3000)
+- **Backend API**: Runs at [http://localhost:3001](http://localhost:3001)
 
 ---
 
-## 📱 Použití na mobilním telefonu (PWA)
-Aplikace je vytvořena jako **Progressive Web App (PWA)**:
-1. Otevřete aplikaci v mobilním prohlížeči (např. Safari na iOS nebo Chrome na Androidu).
-2. Zvolte v menu prohlížeče **"Přidat na plochu"** (Add to Home Screen).
-3. Aplikace se nainstaluje jako plnohodnotná aplikace bez lišt prohlížeče a funguje i v offline režimu bez signálu (např. v lese u táboráku).
+## 📱 Using it on a phone (PWA)
+The app is built as a **Progressive Web App (PWA)**:
+1. Open the app in a mobile browser (e.g. Safari on iOS or Chrome on Android).
+2. Choose **"Add to Home Screen"** in the browser menu.
+3. The app installs as a full application without browser bars and works offline without a signal (e.g. in the woods at a campfire).
 
 ---
 
-## 🐳 Spuštění v Dockeru
+## 🐳 Running in Docker
 
-Aplikace je plně kontejnerizována pomocí multi-stage `Dockerfile`. Frontend i backend běží sjednoceně v jednom lehkém kontejneru na bázi Node.js Alpine.
+The app is fully containerized with a multi-stage `Dockerfile`. Frontend and backend run together in a single lightweight Node.js Alpine based container.
 
-### Rychlé spuštění přes Docker Compose
+### Quick start with Docker Compose
 
 ```bash
 docker compose up -d
 ```
-Aplikace bude okamžitě dostupná na [http://localhost:3000](http://localhost:3000). Databáze písní a playlistů je perzistentně uložena ve svazku `songbook_data`.
+The app is immediately available at [http://localhost:3000](http://localhost:3000). The song and playlist database is persisted in the `songbook_data` volume.
 
-### Samostatný Docker Build & Run
+### Standalone Docker build & run
 
 ```bash
-# Sestavení lokálního image
+# Build a local image
 docker build -t songbook .
 
-# Spuštění s připojením lokální složky pro perzistenci dat
+# Run with a mounted local folder for data persistence
 docker run -d -p 3000:3000 -v $(pwd)/data:/app/data --name songbook songbook
 ```
 
 ---
 
-## 🚀 Automatický GitHub Actions Build (CI/CD)
+## 🚀 Automatic GitHub Actions build (CI/CD)
 
-V repozitáři je připraven workflow [`.github/workflows/docker-publish.yml`](.github/workflows/docker-publish.yml), který:
-1. Při každém pushnutí do větve `main` / `master` nebo vytvoření tagu (např. `v1.0.0`) automaticky sestaví multi-arch image (`linux/amd64`, `linux/arm64` např. pro Raspberry Pi).
-2. Automaticky jej publikuje do **GitHub Container Registry (GHCR)**:
+The repository contains a workflow [`.github/workflows/docker-publish.yml`](.github/workflows/docker-publish.yml) that:
+1. On every push to the `main` / `master` branch or when a tag is created (e.g. `v1.0.0`), automatically builds a multi-arch image (`linux/amd64`, `linux/arm64`, e.g. for Raspberry Pi).
+2. Publishes it automatically to the **GitHub Container Registry (GHCR)**:
    ```text
    ghcr.io/foxxoowo/songbook:latest
    ```
-3. Využívá vestavěný `GITHUB_TOKEN`, takže není potřeba konfigurovat žádné externí tajné klíče.
+3. Uses the built-in `GITHUB_TOKEN`, so no external secrets need to be configured.
 
-### Jak nahrát kód na svůj GitHub:
+### How to push the code to your GitHub:
 ```bash
 git init
 git add .
@@ -146,32 +146,32 @@ git branch -M main
 git remote add origin https://github.com/FoxxoOwO/songboook.git
 git push -u origin main
 ```
-Po pushnutí na GitHub proběhne automatický build a image bude dostupný ve vašem profilu [https://github.com/FoxxoOwO](https://github.com/FoxxoOwO?tab=packages).
+After pushing to GitHub an automatic build runs and the image becomes available in your profile [https://github.com/FoxxoOwO](https://github.com/FoxxoOwO?tab=packages).
 
 ---
 
-## 📱 Nativní Android Aplikace (Jetpack Compose)
+## 📱 Native Android App (Jetpack Compose)
 
-V adresáři [`android/`](android/) je kompletní nativní Android aplikace vyvinutá v **Kotlinu** s **Jetpack Compose** a **Material 3**:
-- **100% Offline fungování**: Obsahuje lokální databázi písní a playlistů, ukládanou do perzistentního JSON úložiště zařízení.
-- **Interaktivní akordy a transpozice**: Kliknutím na akord se zobrazí vektorový diagram hmatníku (Kytara i Ukulele) a lze přehrát zvuk akordu.
-- **Plynulý Autoscroll**: Nastavitelná rychlost posunu s plovoucím panelem.
-- **Chromatická ladička**: Využívá mikrofon zařízení v reálném čase (autokorelační algoritmus) s centovým ukazatelem a pitch pipe pro referenční tóny.
-- **Metronom**: Nastavení BPM, takty (4/4, 3/4, 2/4, 6/8), pulsující indikátory a funkce **Tap Tempo** pro vyťukání rytmu.
-- **Pódiový režim (Stage Mode)**: Celoobrazovkový OLED černý režim s velkým písmem pro hraní na koncertech.
-- **Monochromatický design**: Plná podpora Dark i Light mode.
+The [`android/`](android/) directory contains a complete native Android app built in **Kotlin** with **Jetpack Compose** and **Material 3**:
+- **100% offline operation**: Includes a local database of songs and playlists, stored in the device's persistent JSON storage.
+- **Interactive chords and transposition**: Tapping a chord shows a vector fretboard diagram (Guitar and Ukulele) and lets you play the chord's sound.
+- **Smooth autoscroll**: Adjustable scroll speed with a floating panel.
+- **Chromatic tuner**: Uses the device microphone in real time (autocorrelation algorithm) with a cents indicator and a pitch pipe for reference tones.
+- **Metronome**: BPM setting, time signatures (4/4, 3/4, 2/4, 6/8), pulsing indicators and a **Tap Tempo** function for tapping out the rhythm.
+- **Stage Mode**: Fullscreen OLED black mode with large type for playing at concerts.
+- **Monochromatic design**: Full dark and light mode support.
 
-### Sestavení APK balíčku:
+### Building the APK:
 ```bash
 cd android
 ./gradlew assembleDebug
 ```
-Vygenerovaný balíček naleznete v:
+The generated package can be found at:
 `android/app/build/outputs/apk/debug/app-debug.apk`
 
 ---
 
-## 🧪 Testování
-Spuštění jednotkových testů:
+## 🧪 Testing
+Running the unit tests:
 - **Web & Backend**: `npm run test`
 - **Android**: `cd android && ./gradlew testDebugUnitTest`
