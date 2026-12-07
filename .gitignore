@@ -14,3 +14,7 @@ android/.idea/
 android/build/
 android/app/build/
 android/local.properties
+
+# Android signing
+*.jks
+keystore.properties
